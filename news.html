@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Latest community news, success stories, and updates from the Community Wellbeing Hub.">
+    <title>News & Stories - Community Wellbeing Hub</title>
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Inline SVG Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'>
+        <defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' 
+        style='stop-color:%231E5AA8'/><stop offset='100%25' style='stop-color:%23154785'/>
+    </linearGradient></defs><circle cx='24' cy='24' r='24' fill='url(%23g)'/>
+    <path d='M24 38 L13 27 C10 24 10 19 13 16 C16 13 21 13 24 16 L25 17 L24 16 C27 13 32 13 35 16 C38 19 38 24 35 27 Z' fill='white'/>
+    </svg>">
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Source+Sans+Pro:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header" role="banner">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" class="logo-link">
+                    <img src="logo.png" alt="Community Wellbeing Hub" class="logo-image">
+                    <div class="logo-text">
+                        <h1>Community Wellbeing Hub</h1>
+                        <p class="tagline">Supporting our community's health and wellbeing</p>
+                    </div>
+                </a> 
+                </div>
+                
+                <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span class="hamburger"></span>
+                </button>
+
+                <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                    <ul class="nav-list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="booking.html">Book Now</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="news.html" class="active" aria-current="page">News</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <div class="container">
+                <ol>
+                    <li><a href="index.html">Home</a></li>
+                    <li aria-current="page">News & Stories</li>
+                </ol>
+            </div>
+        </nav>
+
+        <section class="page-header">
+            <div class="container">
+                <h1>News & Stories</h1>
+                <p class="lead">Stay up to date with community news, success stories, and the latest updates from the Wellbeing Hub.</p>
+            </div>
+        </section>
+
+        <!-- News filters and search -->
+        <section class="news-controls" aria-label="News filters">
+            <div class="container">
+                <div class="controls-wrapper">
+                    <div class="search-box">
+                        <label for="news-search" class="sr-only">Search news articles</label>
+                        <input 
+                            type="search" 
+                            id="news-search" 
+                            placeholder="Search articles..."
+                            aria-label="Search news articles"
+                        >
+                        <button type="button" class="search-btn" aria-label="Perform search">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="news-category" class="sr-only">Filter by category</label>
+                        <select id="news-category" class="filter-select">
+                            <option value="all">All Categories</option>
+                            <option value="community">Community</option>
+                            <option value="health">Health & Wellness</option>
+                            <option value="events">Events</option>
+                            <option value="success">Success Stories</option>
+                            <option value="announcements">Announcements</option>
+                        </select>
+
+                        <label for="news-date" class="sr-only">Filter by date</label>
+                        <select id="news-date" class="filter-select">
+                            <option value="all">All Time</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="year">This Year</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured story -->
+        <section class="featured-story" aria-labelledby="featured-heading">
+            <div class="container">
+                <h2 id="featured-heading" class="sr-only">Featured Story</h2>
+                
+                <article id="story1" class="story-featured">
+                    <div class="story-image" style="background-color: #e3f2fd;">
+                        <img src="img/Garden_Opens.png" alt="New Community Garden Opening">
+                    </div>
+                    <div class="story-content">
+                        <div class="story-meta">
+                            <span class="story-category community">Community</span>
+                            <time datetime="2024-03-15">March 15, 2024</time>
+                        </div>
+                        <h3>New Community Garden Opens This Spring</h3>
+                        <p class="story-excerpt">Residents celebrate the opening of the Riverside Community Garden, a collaborative project that offers growing spaces and educational programs for all ages. The garden includes 50 individual plots, a sensory garden, and a community orchard.</p>
+                        <p>The project, funded by the local council and community donations, has been three years in the making. It represents a significant milestone in our commitment to community wellbeing and environmental sustainability.</p>
+                        <div class="story-actions">
+                            <button class="btn btn-secondary btn-small" id="text-to-speech-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="btn-icon" aria-hidden="true">
+                                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                                </svg>
+                                Listen to Article
+                            </button>
+                            <div class="share-buttons" role="group" aria-label="Share this article">
+                                <span>Share:</span>
+                                <button class="share-btn" aria-label="Share on Facebook">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                                    </svg>
+                                </button>
+                                <button class="share-btn" aria-label="Share on Twitter">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+                                    </svg>
+                                </button>
+                                <button class="share-btn" aria-label="Share via Email">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- News grid -->
+        <section class="news-grid-section" aria-labelledby="news-grid-heading">
+            <div class="container">
+                <h2 id="news-grid-heading">Latest News</h2>
+                
+                <div class="news-grid">
+                    <!-- News Article 1 -->
+                    <article id="story2" class="news-article" data-category="health">
+                        <div class="article-image" style="background-color: #f3e5f5;">
+                             <img src="img/Screening_event.png" alt="Free Health Screenings">
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span class="article-category health">Health</span>
+                                <time datetime="2024-03-12">March 12, 2024</time>
+                            </div>
+                            <h3><a href="#story2">Free Health Screenings Available Throughout April</a></h3>
+                            <p>The Community Wellbeing Hub is offering comprehensive free health screenings every Tuesday throughout April. Services include blood pressure monitoring, diabetes screening, and general health advice.</p>
+                            <a href="#story2" class="read-more-link">
+                                Read full article
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-small" aria-hidden="true">
+                                    <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- News Article 2 -->
+                    <article id="story3" class="news-article" data-category="events">
+                        <div class="article-image" style="background-color: #e8f5e9;">
+                             <img src="img/Festival_Planning.png" alt="Summer Festival Planning Begins">
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span class="article-category events">Events</span>
+                                <time datetime="2024-03-10">March 10, 2024</time>
+                            </div>
+                            <h3><a href="#story3">Summer Festival Planning Begins - Volunteers Needed</a></h3>
+                            <p>Join the planning committee for our annual Summer Community Festival. First meeting scheduled for April 5th. We're looking for enthusiastic volunteers to help make this year's festival the best yet.</p>
+                            <a href="#story3" class="read-more-link">
+                                Read full article
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-small" aria-hidden="true">
+                                    <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- News Article 3 -->
+                    <article id="story4" class="news-article" data-category="success">
+                        <div class="article-image" style="background-color: #fff3e0;">
+                            <img src="img/margret.png" alt="Margaret's Journey: Finding Connection Through Art">
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span class="article-category success">Success Story</span>
+                                <time datetime="2024-03-08">March 8, 2024</time>
+                            </div>
+                            <h3><a href="#story4">Margaret's Journey: Finding Connection Through Art</a></h3>
+                            <p>After losing her husband, Margaret found solace and friendship in our weekly art classes. Her story highlights the power of community activities in supporting mental wellbeing.</p>
+                            <a href="#story4" class="read-more-link">
+                                Read full article
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-small" aria-hidden="true">
+                                    <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- News Article 4 -->
+                    <article id="story5" class="news-article" data-category="announcements">
+                        <div class="article-image" style="background-color: #e1f5fe;">
+                            <img src="img/Extend.png" alt="Article Image">
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span class="article-category announcements">Announcement</span>
+                                <time datetime="2024-03-05">March 5, 2024</time>
+                            </div>
+                            <h3><a href="#story5">Extended Opening Hours Starting April</a></h3>
+                            <p>We're pleased to announce extended evening hours on Tuesdays and Thursdays starting April 1st. The hub will now be open until 8:00 PM to better serve working residents.</p>
+                            <a href="#story5" class="read-more-link">
+                                Read full article
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-small" aria-hidden="true">
+                                    <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- News Article 5 -->
+                    <article id="story6" class="news-article" data-category="community">
+                        <div class="article-image" style="background-color: #fce4ec;">
+                             <img src="img/Community.png" alt="Article Image">
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span class="article-category community">Community</span>
+                                <time datetime="2024-03-01">March 1, 2024</time>
+                            </div>
+                            <h3><a href="#story6">Youth Club Celebrates 10th Anniversary</a></h3>
+                            <p>Our youth club marks a decade of supporting young people in our community. Join us for a special celebration event on March 25th with activities, performances, and memories.</p>
+                            <a href="#story6" class="read-more-link">
+                                Read full article
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-small" aria-hidden="true">
+                                    <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- News Article 6 -->
+                    <article id="story7" class="news-article" data-category="health">
+                        <div class="article-image" style="background-color: #e0f2f1;">
+                            <img src="img/Mental.png" alt="Article Image">
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span class="article-category health">Health</span>
+                                <time datetime="2024-02-28">February 28, 2024</time>
+                            </div>
+                            <h3><a href="#story7">New Mental Health Support Groups Launching</a></h3>
+                            <p>In response to community feedback, we're launching three new mental health support groups covering anxiety, grief, and carer support. All groups are free and confidential.</p>
+                            <a href="#story7" class="read-more-link">
+                                Read full article
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-small" aria-hidden="true">
+                                    <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- News Article 7 -->
+                    <article id="story8" class="news-article" data-category="events">
+                        <div class="article-image" style="background-color: #ede7f6;">
+                             <img src="img/Walking.png" alt="Article Image">
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span class="article-category events">Events</span>
+                                <time datetime="2024-02-25">February 25, 2024</time>
+                            </div>
+                            <h3><a href="#story8">Spring Walking Festival Returns</a></h3>
+                            <p>Our popular Spring Walking Festival returns with guided walks suitable for all abilities. Explore local parks, nature reserves, and hidden gems throughout April and May.</p>
+                            <a href="#story8" class="read-more-link">
+                                Read full article
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-small" aria-hidden="true">
+                                    <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- News Article 8 -->
+                    <article id="story9" class="news-article" data-category="success">
+                        <div class="article-image" style="background-color: #fff8e1;">
+                            <span class="image-placeholder">Article Image</span>
+                        </div>
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span class="article-category success">Success Story</span>
+                                <time datetime="2024-02-20">February 20, 2024</time>
+                            </div>
+                            <h3><a href="#story9">From Participant to Volunteer: Tom's Story</a></h3>
+                            <p>After attending our digital skills workshops, Tom gained the confidence to become a volunteer instructor himself. His story inspires others to give back to the community.</p>
+                            <a href="#story9" class="read-more-link">
+                                Read full article
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-small" aria-hidden="true">
+                                    <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Pagination -->
+                <nav class="pagination" aria-label="News articles pagination">
+                    <ul class="pagination-list">
+                        <li>
+                            <a href="#" class="pagination-link" aria-label="Go to previous page" aria-disabled="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                                </svg>
+                                Previous
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="pagination-link active" aria-label="Page 1" aria-current="page">1</a>
+                        </li>
+                        <li>
+                            <a href="#" class="pagination-link" aria-label="Page 2">2</a>
+                        </li>
+                        <li>
+                            <a href="#" class="pagination-link" aria-label="Page 3">3</a>
+                        </li>
+                        <li>
+                            <span class="pagination-ellipsis">...</span>
+                        </li>
+                        <li>
+                            <a href="#" class="pagination-link" aria-label="Page 10">10</a>
+                        </li>
+                        <li>
+                            <a href="#" class="pagination-link" aria-label="Go to next page">
+                                Next
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                                </svg>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </section>
+
+        <!-- Newsletter signup -->
+        <section class="newsletter news-newsletter" aria-labelledby="newsletter-heading-news">
+            <div class="container">
+                <div class="newsletter-content">
+                    <div class="newsletter-text">
+                        <h2 id="newsletter-heading-news">Never Miss an Update</h2>
+                        <p>Subscribe to our newsletter to receive the latest news, event announcements, and community stories directly in your inbox.</p>
+                    </div>
+                    <form class="newsletter-form" aria-label="Newsletter signup form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="newsletter-name" class="sr-only">Your name</label>
+                                <input 
+                                    type="text" 
+                                    id="newsletter-name" 
+                                    name="name" 
+                                    placeholder="Your name"
+                                    autocomplete="name"
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label for="newsletter-email-news" class="sr-only">Email address</label>
+                                <input 
+                                    type="email" 
+                                    id="newsletter-email-news" 
+                                    name="email" 
+                                    placeholder="Your email address"
+                                    required
+                                    aria-required="true"
+                                    autocomplete="email"
+                                >
+                            </div>
+                            <button type="submit" class="btn btn-primary">Subscribe</button>
+                        </div>
+                        <p class="newsletter-disclaimer">We respect your privacy. Unsubscribe at any time.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Submit your story -->
+        <section class="submit-story" aria-labelledby="submit-heading">
+            <div class="container">
+                <div class="submit-content">
+                    <h2 id="submit-heading">Share Your Story</h2>
+                    <p>Have a success story or community news to share? We'd love to hear from you. Your story could inspire others in our community.</p>
+                    <a href="contact.html?subject=submit-story" class="btn btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="btn-icon" aria-hidden="true">
+                            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                        </svg>
+                        Submit Your Story
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <p>The Community Wellbeing Hub connects residents with essential health services, activities, and community support.</p>
+                    <a href="contact.html#accessibility" class="footer-link">Accessibility Statement</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="services.html">Services Directory</a></li>
+                        <li><a href="events.html">Events Calendar</a></li>
+                        <li><a href="booking.html">Book an Event</a></li>
+                        <li><a href="news.html">Community News</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact Information</h3>
+                    <address>
+                        <p>Community Wellbeing Hub<br>
+                        123 Main Street<br>
+                        Your Town, YT1 2AB</p>
+                        <p>Phone: <a href="tel:01234567890">01234 567 890</a><br>
+                        Email: <a href="mailto:info@wellbeinghub.org">info@wellbeinghub.org</a></p>
+                    </address>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Opening Hours</h3>
+                    <dl class="opening-hours">
+                        <dt>Monday - Friday:</dt>
+                        <dd>9:00 AM - 6:00 PM</dd>
+                        <dt>Saturday:</dt>
+                        <dd>10:00 AM - 4:00 PM</dd>
+                        <dt>Sunday:</dt>
+                        <dd>Closed</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Community Wellbeing Hub. All rights reserved.</p>
+                <ul class="legal-links">
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                    <li><a href="#cookies">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <div id="accessibility-toolbar" class="accessibility-toolbar" role="complementary" aria-label="Accessibility tools">
+        <button id="accessibility-toggle" aria-label="Toggle accessibility toolbar" aria-expanded="false">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+            </svg>
+        </button>
+        <div id="accessibility-panel" class="accessibility-panel" hidden>
+            <button id="increase-font" aria-label="Increase font size">A+</button>
+            <button id="decrease-font" aria-label="Decrease font size">A-</button>
+            <button id="toggle-contrast" aria-label="Toggle high contrast mode">Contrast</button>
+        </div>
+    </div>
+
+    <script src="js/accessibility.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

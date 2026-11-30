@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse our directory of community services including health support, activity programs, and family services.">
+    <title>Services Directory - Community Wellbeing Hub</title>
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Inline SVG Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'>
+        <defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' 
+        style='stop-color:%231E5AA8'/><stop offset='100%25' style='stop-color:%23154785'/>
+    </linearGradient></defs><circle cx='24' cy='24' r='24' fill='url(%23g)'/>
+    <path d='M24 38 L13 27 C10 24 10 19 13 16 C16 13 21 13 24 16 L25 17 L24 16 C27 13 32 13 35 16 C38 19 38 24 35 27 Z' fill='white'/>
+    </svg>">
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Source+Sans+Pro:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header" role="banner">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" class="logo-link">
+                    <img src="logo.png" alt="Community Wellbeing Hub" class="logo-image">
+                    <div class="logo-text">
+                        <h1>Community Wellbeing Hub</h1>
+                        <p class="tagline">Supporting our community's health and wellbeing</p>
+                    </div>
+                </a> 
+                </div>
+                
+                <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span class="hamburger"></span>
+                </button>
+
+                <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                    <ul class="nav-list">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html" class="active" aria-current="page">Services</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="booking.html">Book Now</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="news.html">News</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Breadcrumb navigation for context -->
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <div class="container">
+                <ol>
+                    <li><a href="index.html">Home</a></li>
+                    <li aria-current="page">Services</li>
+                </ol>
+            </div>
+        </nav>
+
+        <!-- Page header -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Services Directory</h1>
+                <p class="lead">Explore the wide range of health, community, and support services available to all residents.</p>
+            </div>
+        </section>
+
+        <!-- Search and filter section -->
+        <section class="services-controls" aria-label="Service search and filters">
+            <div class="container">
+                <div class="search-filter-wrapper">
+                    <!-- Search box -->
+                    <div class="search-box">
+                        <label for="service-search" class="sr-only">Search services</label>
+                        <input 
+                            type="search" 
+                            id="service-search" 
+                            placeholder="Search services..."
+                            aria-label="Search for services by name or keyword"
+                        >
+                        <button type="button" class="search-btn" aria-label="Perform search">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Category filters -->
+                    <div class="filter-buttons" role="group" aria-label="Filter services by category">
+                        <button class="filter-btn active" data-category="all">All Services</button>
+                        <button class="filter-btn" data-category="health">Health</button>
+                        <button class="filter-btn" data-category="activities">Activities</button>
+                        <button class="filter-btn" data-category="family">Family</button>
+                        <button class="filter-btn" data-category="mental-health">Mental Health</button>
+                        <button class="filter-btn" data-category="seniors">Seniors</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services grid -->
+        <section class="services-grid" aria-labelledby="services-heading">
+            <div class="container">
+                <h2 id="services-heading" class="sr-only">Available Services</h2>
+                
+                <!-- Health Services Section -->
+                <div id="health" class="service-category">
+                    <h3 class="category-title">
+                        <svg class="category-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z"/>
+                        </svg>
+                        Health Services
+                    </h3>
+                    
+                    <div class="services-list">
+                        <!-- Service Card 1 -->              
+                        <article class="service-card1" data-category="health">
+                            <div class="service-header">
+                                <h4>GP Surgery and Primary Care</h4>
+                                <span class="service-badge">Walk-ins Welcome</span>
+                            </div>
+                            <p class="service-description">Access general practitioner services, health consultations, prescriptions, and referrals to specialist care.</p>
+                            
+                            <dl class="service-details">
+                                <dt>Location:</dt>
+                                <dd>Health Centre, 123 Main Street</dd>
+                                
+                                <dt>Opening Hours:</dt>
+                                <dd>Mon-Fri: 8:00 AM - 6:00 PM<br>Sat: 9:00 AM - 1:00 PM</dd>
+                                
+                                <dt>Contact:</dt>
+                                <dd>
+                                    <a href="tel:01234567890">01234 567 890</a><br>
+                                    <a href="mailto:gp@wellbeinghub.org">gp@wellbeinghub.org</a>
+                                </dd>
+                                
+                                <dt>Accessibility:</dt>
+                                <dd>
+                                    <ul class="accessibility-features">
+                                        <li>Wheelchair accessible entrance</li>
+                                        <li>Hearing loop available</li>
+                                        <li>BSL interpreter on request</li>
+                                    </ul>
+                                </dd>
+                            </dl>
+                            
+                            <div class="service-actions">
+                                <a href="booking.html?service=gp" class="btn btn-primary">Book Appointment</a>
+                                <a href="#gp-details" class="btn btn-secondary">More Information</a>
+                            </div>
+                        </article>
+
+                        <!-- Service Card 2 -->
+                        <article class="service-card2" data-category="health">
+                            <div class="service-header">
+                                <h4>Health Screenings and Vaccinations</h4>
+                                <span class="service-badge">Free Service</span>
+                            </div>
+                            <p class="service-description">Regular health checks, blood pressure monitoring, diabetes screening, flu vaccinations, and travel health advice.</p>
+                            
+                            <dl class="service-details">
+                                <dt>Location:</dt>
+                                <dd>Wellness Centre, Room 2B</dd>
+                                
+                                <dt>Opening Hours:</dt>
+                                <dd>Tue & Thu: 9:00 AM - 4:00 PM<br>Drop-in service</dd>
+                                
+                                <dt>Contact:</dt>
+                                <dd>
+                                    <a href="tel:01234567891">01234 567 891</a><br>
+                                    <a href="mailto:screenings@wellbeinghub.org">screenings@wellbeinghub.org</a>
+                                </dd>
+                                
+                                <dt>Accessibility:</dt>
+                                <dd>
+                                    <ul class="accessibility-features">
+                                        <li>Ground floor location</li>
+                                        <li>Large print materials available</li>
+                                    </ul>
+                                </dd>
+                            </dl>
+                            
+                            <div class="service-actions">
+                                <a href="booking.html?service=screening" class="btn btn-primary">Book Screening</a>
+                                <a href="#screening-details" class="btn btn-secondary">More Information</a>
+                            </div>
+                        </article>
+
+                        <!-- Service Card 3 -->
+                        <article class="service-card3" data-category="health mental-health">
+                            <div class="service-header">
+                                <h4>Mental Health Support</h4>
+                                <span class="service-badge">Confidential</span>
+                            </div>
+                            <p class="service-description">Professional counseling, therapy sessions, support groups, and crisis intervention for mental health and emotional wellbeing.</p>
+                            
+                            <dl class="service-details">
+                                <dt>Location:</dt>
+                                <dd>Counseling Suite, First Floor</dd>
+                                
+                                <dt>Opening Hours:</dt>
+                                <dd>Mon-Fri: 10:00 AM - 8:00 PM<br>By appointment</dd>
+                                
+                                <dt>Contact:</dt>
+                                <dd>
+                                    <a href="tel:01234567892">01234 567 892</a><br>
+                                    <a href="mailto:mentalhealth@wellbeinghub.org">mentalhealth@wellbeinghub.org</a>
+                                </dd>
+                                
+                                <dt>Accessibility:</dt>
+                                <dd>
+                                    <ul class="accessibility-features">
+                                        <li>Lift access to all floors</li>
+                                        <li>Private consultation rooms</li>
+                                        <li>Telephone consultations available</li>
+                                    </ul>
+                                </dd>
+                            </dl>
+                            
+                            <div class="service-actions">
+                                <a href="booking.html?service=mentalhealth" class="btn btn-primary">Request Appointment</a>
+                                <a href="#mentalhealth-details" class="btn btn-secondary">More Information</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Community Activities Section -->
+                <div id="activities" class="service-category">
+                    <h3 class="category-title">
+                        <svg class="category-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                        </svg>
+                        Community Activities
+                    </h3>
+                    
+                    <div class="services-list">
+                        <!-- Activity Card 1 -->
+                        <article class="service-card4" data-category="activities">
+                            <div class="service-header">
+                                <h4>Exercise and Fitness Classes</h4>
+                                <span class="service-badge">All Levels Welcome</span>
+                            </div>
+                            <p class="service-description">Yoga, pilates, aerobics, tai chi, and gentle exercise classes suitable for all fitness levels and ages.</p>
+                            
+                            <dl class="service-details">
+                                <dt>Location:</dt>
+                                <dd>Community Hall, Ground Floor</dd>
+                                
+                                <dt>Class Times:</dt>
+                                <dd>Various times throughout the week<br>See schedule for details</dd>
+                                
+                                <dt>Cost:</dt>
+                                <dd>£5 per class or £40 monthly membership</dd>
+                                
+                                <dt>Contact:</dt>
+                                <dd>
+                                    <a href="tel:01234567893">01234 567 893</a><br>
+                                    <a href="mailto:fitness@wellbeinghub.org">fitness@wellbeinghub.org</a>
+                                </dd>
+                                
+                                <dt>Accessibility:</dt>
+                                <dd>
+                                    <ul class="accessibility-features">
+                                        <li>Accessible changing facilities</li>
+                                        <li>Chair-based exercise options</li>
+                                    </ul>
+                                </dd>
+                            </dl>
+                            
+                            <div class="service-actions">
+                                <a href="booking.html?service=fitness" class="btn btn-primary">Book Class</a>
+                                <a href="events.html?category=fitness" class="btn btn-secondary">View Schedule</a>
+                            </div>
+                        </article>
+
+                        <!-- Activity Card 2 -->
+                        <article class="service-card5" data-category="activities">
+                            <div class="service-header">
+                                <h4>Arts and Crafts Workshops</h4>
+                                <span class="service-badge">Materials Provided</span>
+                            </div>
+                            <p class="service-description">Creative workshops including painting, pottery, knitting, photography, and other artistic pursuits.</p>
+                            
+                            <dl class="service-details">
+                                <dt>Location:</dt>
+                                <dd>Arts Studio, Second Floor</dd>
+                                
+                                <dt>Workshop Times:</dt>
+                                <dd>Wed: 2:00 PM - 4:00 PM<br>Sat: 10:00 AM - 12:00 PM</dd>
+                                
+                                <dt>Cost:</dt>
+                                <dd>£8 per workshop (materials included)</dd>
+                                
+                                <dt>Contact:</dt>
+                                <dd>
+                                    <a href="tel:01234567894">01234 567 894</a><br>
+                                    <a href="mailto:arts@wellbeinghub.org">arts@wellbeinghub.org</a>
+                                </dd>
+                                
+                                <dt>Accessibility:</dt>
+                                <dd>
+                                    <ul class="accessibility-features">
+                                        <li>Lift access</li>
+                                        <li>Adjustable height tables</li>
+                                    </ul>
+                                </dd>
+                            </dl>
+                            
+                            <div class="service-actions">
+                                <a href="booking.html?service=arts" class="btn btn-primary">Register Now</a>
+                                <a href="#arts-details" class="btn btn-secondary">More Information</a>
+                            </div>
+                        </article>
+
+                        <!-- Activity Card 3 -->
+                        <article class="service-card6" data-category="activities seniors">
+                            <div class="service-header">
+                                <h4>Social Groups and Clubs</h4>
+                                <span class="service-badge">Free to Join</span>
+                            </div>
+                            <p class="service-description">Book clubs, coffee mornings, gardening groups, board game sessions, and social meetups for making friends.</p>
+                            
+                            <dl class="service-details">
+                                <dt>Location:</dt>
+                                <dd>Community Lounge</dd>
+                                
+                                <dt>Meeting Times:</dt>
+                                <dd>Various groups meet different days<br>See full timetable</dd>
+                                
+                                <dt>Cost:</dt>
+                                <dd>Free (refreshments £1)</dd>
+                                
+                                <dt>Contact:</dt>
+                                <dd>
+                                    <a href="tel:01234567895">01234 567 895</a><br>
+                                    <a href="mailto:social@wellbeinghub.org">social@wellbeinghub.org</a>
+                                </dd>
+                                
+                                <dt>Accessibility:</dt>
+                                <dd>
+                                    <ul class="accessibility-features">
+                                        <li>Ground floor location</li>
+                                        <li>Hearing loop available</li>
+                                        <li>Transport assistance available</li>
+                                    </ul>
+                                </dd>
+                            </dl>
+                            
+                            <div class="service-actions">
+                                <a href="booking.html?service=social" class="btn btn-primary">Join a Group</a>
+                                <a href="events.html?category=social" class="btn btn-secondary">See Groups</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Family Support Section -->
+                <div id="family" class="service-category">
+                    <h3 class="category-title">
+                        <svg class="category-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                        Family Support Services
+                    </h3>
+                    
+                    <div class="services-list">
+                        <!-- Family Service Card 1 -->
+                        <article class="service-card7" data-category="family">
+                            <div class="service-header">
+                                <h4>Parenting Support Programs</h4>
+                                <span class="service-badge">Expert Guidance</span>
+                            </div>
+                            <p class="service-description">Workshops and support groups for parents covering child development, positive parenting, and family wellbeing.</p>
+                            
+                            <dl class="service-details">
+                                <dt>Location:</dt>
+                                <dd>Family Centre, Ground Floor</dd>
+                                
+                                <dt>Session Times:</dt>
+                                <dd>Mon & Thu: 10:00 AM - 12:00 PM<br>Evening sessions available</dd>
+                                
+                                <dt>Cost:</dt>
+                                <dd>Free for all participants</dd>
+                                
+                                <dt>Contact:</dt>
+                                <dd>
+                                    <a href="tel:01234567896">01234 567 896</a><br>
+                                    <a href="mailto:parenting@wellbeinghub.org">parenting@wellbeinghub.org</a>
+                                </dd>
+                                
+                                <dt>Accessibility:</dt>
+                                <dd>
+                                    <ul class="accessibility-features">
+                                        <li>Childcare available during sessions</li>
+                                        <li>Pushchair parking</li>
+                                        <li>Baby changing facilities</li>
+                                    </ul>
+                                </dd>
+                            </dl>
+                            
+                            <div class="service-actions">
+                                <a href="booking.html?service=parenting" class="btn btn-primary">Register Interest</a>
+                                <a href="#parenting-details" class="btn btn-secondary">More Information</a>
+                            </div>
+                        </article>
+
+                        <!-- Family Service Card 2 -->
+                        <article class="service-card8" data-category="family">
+                            <div class="service-header">
+                                <h4>Youth Services and Activities</h4>
+                                <span class="service-badge">Ages 11-18</span>
+                            </div>
+                            <p class="service-description">Youth clubs, mentoring programs, homework help, and activities designed for teenagers and young adults.</p>
+                            
+                            <dl class="service-details">
+                                <dt>Location:</dt>
+                                <dd>Youth Centre, Second Floor</dd>
+                                
+                                <dt>Opening Hours:</dt>
+                                <dd>Mon-Fri: 4:00 PM - 8:00 PM<br>Sat: 12:00 PM - 6:00 PM</dd>
+                                
+                                <dt>Cost:</dt>
+                                <dd>Free membership, some activities may have small fees</dd>
+                                
+                                <dt>Contact:</dt>
+                                <dd>
+                                    <a href="tel:01234567897">01234 567 897</a><br>
+                                    <a href="mailto:youth@wellbeinghub.org">youth@wellbeinghub.org</a>
+                                </dd>
+                                
+                                <dt>Accessibility:</dt>
+                                <dd>
+                                    <ul class="accessibility-features">
+                                        <li>Lift access</li>
+                                        <li>Gender-neutral facilities</li>
+                                    </ul>
+                                </dd>
+                            </dl>
+                            
+                            <div class="service-actions">
+                                <a href="booking.html?service=youth" class="btn btn-primary">Join Youth Club</a>
+                                <a href="events.html?category=youth" class="btn btn-secondary">View Activities</a>
+                            </div>
+                        </article>
+
+                        <!-- Family Service Card 3 -->
+                        <article class="service-card9" data-category="family">
+                            <div class="service-header">
+                                <h4>Family Counseling Services</h4>
+                                <span class="service-badge">Confidential</span>
+                            </div>
+                            <p class="service-description">Professional support for families dealing with relationship issues, bereavement, or other family challenges.</p>
+                            
+                            <dl class="service-details">
+                                <dt>Location:</dt>
+                                <dd>Counseling Suite, First Floor</dd>
+                                
+                                <dt>Appointment Times:</dt>
+                                <dd>By appointment only<br>Flexible scheduling available</dd>
+                                
+                                <dt>Cost:</dt>
+                                <dd>Free for eligible families<br>Sliding scale fees available</dd>
+                                
+                                <dt>Contact:</dt>
+                                <dd>
+                                    <a href="tel:01234567898">01234 567 898</a><br>
+                                    <a href="mailto:familycounseling@wellbeinghub.org">familycounseling@wellbeinghub.org</a>
+                                </dd>
+                                
+                                <dt>Accessibility:</dt>
+                                <dd>
+                                    <ul class="accessibility-features">
+                                        <li>Private consultation rooms</li>
+                                        <li>Video consultation option</li>
+                                    </ul>
+                                </dd>
+                            </dl>
+                            
+                            <div class="service-actions">
+                                <a href="booking.html?service=familycounseling" class="btn btn-primary">Request Appointment</a>
+                                <a href="#counseling-details" class="btn btn-secondary">More Information</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to action -->
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Can't Find What You're Looking For?</h2>
+                    <p>Our support team is here to help you find the right service for your needs.</p>
+                    <a href="contact.html" class="btn btn-primary btn-large">Contact Us</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <p>The Community Wellbeing Hub connects residents with essential health services, activities, and community support.</p>
+                    <a href="contact.html#accessibility" class="footer-link">Accessibility Statement</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="services.html">Services Directory</a></li>
+                        <li><a href="events.html">Events Calendar</a></li>
+                        <li><a href="booking.html">Book an Event</a></li>
+                        <li><a href="news.html">Community News</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact Information</h3>
+                    <address>
+                        <p>Community Wellbeing Hub<br>
+                        123 Main Street<br>
+                        Your Town, YT1 2AB</p>
+                        <p>Phone: <a href="tel:01234567890">01234 567 890</a><br>
+                        Email: <a href="mailto:info@wellbeinghub.org">info@wellbeinghub.org</a></p>
+                    </address>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Opening Hours</h3>
+                    <dl class="opening-hours">
+                        <dt>Monday - Friday:</dt>
+                        <dd>9:00 AM - 6:00 PM</dd>
+                        <dt>Saturday:</dt>
+                        <dd>10:00 AM - 4:00 PM</dd>
+                        <dt>Sunday:</dt>
+                        <dd>Closed</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Community Wellbeing Hub. All rights reserved.</p>
+                <ul class="legal-links">
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                    <li><a href="#cookies">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <div id="accessibility-toolbar" class="accessibility-toolbar" role="complementary" aria-label="Accessibility tools">
+        <button id="accessibility-toggle" aria-label="Toggle accessibility toolbar" aria-expanded="false">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+            </svg>
+        </button>
+        <div id="accessibility-panel" class="accessibility-panel" hidden>
+            <button id="increase-font" aria-label="Increase font size">A+</button>
+            <button id="decrease-font" aria-label="Decrease font size">A-</button>
+            <button id="toggle-contrast" aria-label="Toggle high contrast mode">Contrast</button>
+        </div>
+    </div>
+
+    <script src="js/accessibility.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

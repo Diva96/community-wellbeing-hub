@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book appointments, register for events, and reserve services at the Community Wellbeing Hub.">
+    <title>Booking & Registration - Community Wellbeing Hub</title>
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Inline SVG Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'>
+        <defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' 
+        style='stop-color:%231E5AA8'/><stop offset='100%25' style='stop-color:%23154785'/>
+    </linearGradient></defs><circle cx='24' cy='24' r='24' fill='url(%23g)'/>
+    <path d='M24 38 L13 27 C10 24 10 19 13 16 C16 13 21 13 24 16 L25 17 L24 16 C27 13 32 13 35 16 C38 19 38 24 35 27 Z' fill='white'/>
+    </svg>">
+
+
+
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Source+Sans+Pro:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header" role="banner">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" class="logo-link">
+                    <img src="logo.png" alt="Community Wellbeing Hub" class="logo-image">
+                    <div class="logo-text">
+                        <h1>Community Wellbeing Hub</h1>
+                        <p class="tagline">Supporting our community's health and wellbeing</p>
+                    </div>
+                </a> 
+                </div>
+            
+            <!-- Hamburger button - MUST have these exact classes and attributes -->
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="hamburger"></span>
+            </button>
+
+            <!-- Navigation - MUST have class "main-nav" -->
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="booking.html">Book Now</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="news.html">News</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+    <main id="main-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <div class="container">
+                <ol>
+                    <li><a href="index.html">Home</a></li>
+                    <li aria-current="page">Booking</li>
+                </ol>
+            </div>
+        </nav>
+
+        <section class="page-header">
+            <div class="container">
+                <h1>Book an Appointment or Event</h1>
+                <p class="lead">Reserve your place at our services and activities. Complete the form below to make a booking.</p>
+            </div>
+        </section>
+
+        <!-- Progress indicator -->
+        <section class="booking-progress" aria-label="Booking progress">
+            <div class="container">
+                <ol class="progress-steps">
+                    <li class="step active" aria-current="step">
+                        <span class="step-number">1</span>
+                        <span class="step-label">Select Service</span>
+                    </li>
+                    <li class="step">
+                        <span class="step-number">2</span>
+                        <span class="step-label">Choose Date & Time</span>
+                    </li>
+                    <li class="step">
+                        <span class="step-number">3</span>
+                        <span class="step-label">Your Details</span>
+                    </li>
+                    <li class="step">
+                        <span class="step-number">4</span>
+                        <span class="step-label">Review & Confirm</span>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Booking form -->
+        <section class="booking-form-section">
+            <div class="container">
+                <div class="booking-layout">
+                    <!-- Main form -->
+                    <div class="form-container">
+                        <form id="booking-form" class="booking-form" novalidate>
+                            
+                            <!-- Step 1: Service Selection -->
+                            <fieldset id="step-1" class="form-step active">
+                                <legend>Step 1: Select Service or Event</legend>
+                                
+                                <div class="form-group">
+                                    <label for="booking-type">
+                                        What would you like to book?
+                                        <span class="required" aria-label="required">*</span>
+                                    </label>
+                                    <select id="booking-type" name="bookingType" required aria-required="true">
+                                        <option value="">Please select...</option>
+                                        <option value="health">Health Services</option>
+                                        <option value="event">Community Event</option>
+                                        <option value="activity">Activity or Class</option>
+                                        <option value="counseling">Counseling Session</option>
+                                        <option value="workshop">Workshop or Training</option>
+                                    </select>
+                                    <span class="error-message" role="alert"></span>
+                                </div>
+
+                                <div class="form-group" id="service-group" hidden>
+                                    <label for="service-select">
+                                        Select specific service
+                                        <span class="required" aria-label="required">*</span>
+                                    </label>
+                                    <select id="service-select" name="service">
+                                        <option value="">Choose a service...</option>
+                                    </select>
+                                    <span class="error-message" role="alert"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="service-info">Additional information about the service</label>
+                                    <div id="service-info" class="info-box">
+                                        <p>Select a service type to see more information.</p>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-primary" data-next-step="2">
+                                        Next: Choose Date & Time
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="btn-icon" aria-hidden="true">
+                                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </fieldset>
+
+                            <!-- Step 2: Date & Time Selection -->
+                            <fieldset id="step-2" class="form-step" hidden>
+                                <legend>Step 2: Choose Date and Time</legend>
+
+                                <div class="form-group">
+                                    <label for="booking-date">
+                                        Preferred date
+                                        <span class="required" aria-label="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="date" 
+                                        id="booking-date" 
+                                        name="date" 
+                                        required 
+                                        aria-required="true"
+                                        aria-describedby="date-help"
+                                    >
+                                    <small id="date-help" class="form-help">Select a date at least 2 days in advance</small>
+                                    <span class="error-message" role="alert"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="booking-time">
+                                        Preferred time
+                                        <span class="required" aria-label="required">*</span>
+                                    </label>
+                                    <select id="booking-time" name="time" required aria-required="true">
+                                        <option value="">Select a time...</option>
+                                        <option value="09:00">9:00 AM</option>
+                                        <option value="09:30">9:30 AM</option>
+                                        <option value="10:00">10:00 AM</option>
+                                        <option value="10:30">10:30 AM</option>
+                                        <option value="11:00">11:00 AM</option>
+                                        <option value="11:30">11:30 AM</option>
+                                        <option value="14:00">2:00 PM</option>
+                                        <option value="14:30">2:30 PM</option>
+                                        <option value="15:00">3:00 PM</option>
+                                        <option value="15:30">3:30 PM</option>
+                                        <option value="16:00">4:00 PM</option>
+                                        <option value="16:30">4:30 PM</option>
+                                        <option value="17:00">5:00 PM</option>
+                                    </select>
+                                    <span class="error-message" role="alert"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="alternative-date">Alternative date (optional)</label>
+                                    <input 
+                                        type="date" 
+                                        id="alternative-date" 
+                                        name="alternativeDate"
+                                        aria-describedby="alt-date-help"
+                                    >
+                                    <small id="alt-date-help" class="form-help">Provide an alternative in case your first choice is unavailable</small>
+                                </div>
+
+                                <div class="availability-indicator" role="status" aria-live="polite">
+                                    <p class="availability-message"></p>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-secondary" data-prev-step="1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="btn-icon" aria-hidden="true">
+                                            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                                        </svg>
+                                        Previous
+                                    </button>
+                                    <button type="button" class="btn btn-primary" data-next-step="3">
+                                        Next: Your Details
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="btn-icon" aria-hidden="true">
+                                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </fieldset>
+
+                            <!-- Step 3: Personal Details -->
+                            <fieldset id="step-3" class="form-step" hidden>
+                                <legend>Step 3: Your Details</legend>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="first-name">
+                                            First name
+                                            <span class="required" aria-label="required">*</span>
+                                        </label>
+                                        <input 
+                                            type="text" 
+                                            id="first-name" 
+                                            name="firstName" 
+                                            required 
+                                            aria-required="true"
+                                            autocomplete="given-name"
+                                        >
+                                        <span class="error-message" role="alert"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="last-name">
+                                            Last name
+                                            <span class="required" aria-label="required">*</span>
+                                        </label>
+                                        <input 
+                                            type="text" 
+                                            id="last-name" 
+                                            name="lastName" 
+                                            required 
+                                            aria-required="true"
+                                            autocomplete="family-name"
+                                        >
+                                        <span class="error-message" role="alert"></span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="email">
+                                        Email address
+                                        <span class="required" aria-label="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="email" 
+                                        id="email" 
+                                        name="email" 
+                                        required 
+                                        aria-required="true"
+                                        autocomplete="email"
+                                        aria-describedby="email-help"
+                                    >
+                                    <small id="email-help" class="form-help">We'll send your booking confirmation to this email</small>
+                                    <span class="error-message" role="alert"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="phone">
+                                        Phone number
+                                        <span class="required" aria-label="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="tel" 
+                                        id="phone" 
+                                        name="phone" 
+                                        required 
+                                        aria-required="true"
+                                        autocomplete="tel"
+                                        placeholder="e.g., 01234 567890"
+                                        pattern="[0-9\s]+"
+                                    >
+                                    <span class="error-message" role="alert"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="date-of-birth">Date of birth</label>
+                                    <input 
+                                        type="date" 
+                                        id="date-of-birth" 
+                                        name="dateOfBirth"
+                                        autocomplete="bday"
+                                        aria-describedby="dob-help"
+                                    >
+                                    <small id="dob-help" class="form-help">Optional: Helps us provide age-appropriate services</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <fieldset class="checkbox-group">
+                                        <legend>Accessibility requirements</legend>
+                                        <div class="checkbox-item">
+                                            <input type="checkbox" id="wheelchair" name="accessibility" value="wheelchair">
+                                            <label for="wheelchair">Wheelchair access required</label>
+                                        </div>
+                                        <div class="checkbox-item">
+                                            <input type="checkbox" id="hearing-loop" name="accessibility" value="hearing-loop">
+                                            <label for="hearing-loop">Hearing loop needed</label>
+                                        </div>
+                                        <div class="checkbox-item">
+                                            <input type="checkbox" id="bsl" name="accessibility" value="bsl">
+                                            <label for="bsl">BSL interpreter required</label>
+                                        </div>
+                                        <div class="checkbox-item">
+                                            <input type="checkbox" id="large-print" name="accessibility" value="large-print">
+                                            <label for="large-print">Large print materials</label>
+                                        </div>
+                                    </fieldset>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="special-requirements">Additional requirements or notes</label>
+                                    <textarea 
+                                        id="special-requirements" 
+                                        name="specialRequirements" 
+                                        rows="4"
+                                        aria-describedby="requirements-help"
+                                    ></textarea>
+                                    <small id="requirements-help" class="form-help">Let us know if you have any dietary requirements, medical conditions we should be aware of, or other special needs</small>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-secondary" data-prev-step="2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="btn-icon" aria-hidden="true">
+                                            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                                        </svg>
+                                        Previous
+                                    </button>
+                                    <button type="button" class="btn btn-primary" data-next-step="4">
+                                        Next: Review Booking
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="btn-icon" aria-hidden="true">
+                                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </fieldset>
+
+                            <!-- Step 4: Review & Confirm -->
+                            <fieldset id="step-4" class="form-step" hidden>
+                                <legend>Step 4: Review and Confirm</legend>
+
+                                <div class="booking-summary">
+                                    <h3>Booking Summary</h3>
+                                    
+                                    <div class="summary-section">
+                                        <h4>Service Details</h4>
+                                        <dl class="summary-list">
+                                            <dt>Service Type:</dt>
+                                            <dd id="summary-type">-</dd>
+                                            
+                                            <dt>Service:</dt>
+                                            <dd id="summary-service">-</dd>
+                                        </dl>
+                                    </div>
+
+                                    <div class="summary-section">
+                                        <h4>Appointment Details</h4>
+                                        <dl class="summary-list">
+                                            <dt>Date:</dt>
+                                            <dd id="summary-date">-</dd>
+                                            
+                                            <dt>Time:</dt>
+                                            <dd id="summary-time">-</dd>
+                                            
+                                            <dt>Alternative Date:</dt>
+                                            <dd id="summary-alt-date">Not provided</dd>
+                                        </dl>
+                                    </div>
+
+                                    <div class="summary-section">
+                                        <h4>Your Information</h4>
+                                        <dl class="summary-list">
+                                            <dt>Name:</dt>
+                                            <dd id="summary-name">-</dd>
+                                            
+                                            <dt>Email:</dt>
+                                            <dd id="summary-email">-</dd>
+                                            
+                                            <dt>Phone:</dt>
+                                            <dd id="summary-phone">-</dd>
+                                            
+                                            <dt>Accessibility Requirements:</dt>
+                                            <dd id="summary-accessibility">None specified</dd>
+                                            
+                                            <dt>Special Requirements:</dt>
+                                            <dd id="summary-requirements">None specified</dd>
+                                        </dl>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="checkbox-item">
+                                        <input 
+                                            type="checkbox" 
+                                            id="terms" 
+                                            name="terms" 
+                                            required 
+                                            aria-required="true"
+                                            aria-describedby="terms-error"
+                                        >
+                                        <label for="terms">
+                                            I agree to the <a href="#terms" target="_blank">terms and conditions</a> and <a href="#privacy" target="_blank">privacy policy</a>
+                                            <span class="required" aria-label="required">*</span>
+                                        </label>
+                                    </div>
+                                    <span id="terms-error" class="error-message" role="alert"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="checkbox-item">
+                                        <input type="checkbox" id="marketing" name="marketing">
+                                        <label for="marketing">
+                                            I would like to receive updates about services and events by email
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-secondary" data-prev-step="3">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="btn-icon" aria-hidden="true">
+                                            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                                        </svg>
+                                        Previous
+                                    </button>
+                                    <button type="button" class="btn btn-secondary" id="save-draft">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="btn-icon" aria-hidden="true">
+                                            <path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/>
+                                        </svg>
+                                        Save Draft
+                                    </button>
+                                    <button type="submit" class="btn btn-primary">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="btn-icon" aria-hidden="true">
+                                            <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/>
+                                        </svg>
+                                        Confirm Booking
+                                    </button>
+                                </div>
+                            </fieldset>
+
+                        </form>
+                    </div>
+
+                    <!-- Sidebar with help information -->
+                    <aside class="booking-sidebar">
+                        <div class="sidebar-card">
+                            <h3>Need Help?</h3>
+                            <p>If you need assistance with booking or have questions about our services, we're here to help.</p>
+                            <ul class="contact-options">
+                                <li>
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-small" aria-hidden="true">
+                                        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                                    </svg>
+                                    <div>
+                                        <strong>Phone</strong>
+                                        <a href="tel:01234567890">01234 567 890</a>
+                                    </div>
+                                </li>
+                                <li>
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-small" aria-hidden="true">
+                                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                    </svg>
+                                    <div>
+                                        <strong>Email</strong>
+                                        <a href="mailto:coventrycommunitywellbeing@gmail.com">coventrycommunitywellbeing@gmail.com</a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3>Booking Information</h3>
+                            <ul class="info-list">
+                                <li>
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-small" aria-hidden="true">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                                    </svg>
+                                    Book at least 48 hours in advance
+                                </li>
+                                <li>
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-small" aria-hidden="true">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                                    </svg>
+                                    You'll receive email confirmation
+                                </li>
+                                <li>
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-small" aria-hidden="true">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                                    </svg>
+                                    Free cancellation up to 24 hours before
+                                </li>
+                                <li>
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-small" aria-hidden="true">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                                    </svg>
+                                    Arrive 10 minutes early for appointments
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="sidebar-card">
+                            <h3>Cancellation Policy</h3>
+                            <p>If you need to cancel or reschedule your booking, please contact us at least 24 hours in advance.</p>
+                            <p>You can cancel by:</p>
+                            <ul class="simple-list">
+                                <li>Calling us on 01234 567 890</li>
+                                <li>Emailing coventrycommunitywellbeing@gmail.com</li>
+                                <li>Using the link in your confirmation email</li>
+                            </ul>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Success modal -->
+    <div id="success-modal" class="modal" role="dialog" aria-labelledby="success-title" aria-modal="true" hidden>
+        <div class="modal-overlay"></div>
+        <div class="modal-content success-modal">
+            <div class="success-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+            </div>
+            <h2 id="success-title">Booking Confirmed!</h2>
+            <div class="modal-body">
+                <p>Your booking has been successfully submitted. We've sent a confirmation email to <strong id="confirmation-email"></strong>.</p>
+                <p>Your booking reference is: <strong id="booking-reference"></strong></p>
+                <div class="next-steps">
+                    <h3>What happens next?</h3>
+                    <ol>
+                        <li>Check your email for booking confirmation</li>
+                        <li>Add the appointment to your calendar</li>
+                        <li>Arrive 10 minutes early on the day</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <a href="index.html" class="btn btn-primary">Return to Home</a>
+                <button class="btn btn-secondary" id="print-confirmation">Print Confirmation</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <p>The Community Wellbeing Hub connects residents with essential health services, activities, and community support.</p>
+                    <a href="contact.html#accessibility" class="footer-link">Accessibility Statement</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="services.html">Services Directory</a></li>
+                        <li><a href="events.html">Events Calendar</a></li>
+                        <li><a href="booking.html">Book an Event</a></li>
+                        <li><a href="news.html">Community News</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact Information</h3>
+                    <address>
+                        <p>Community Wellbeing Hub<br>
+                        123 Main Street<br>
+                        Your Town, YT1 2AB</p>
+                        <p>Phone: <a href="tel:01234567890">01234 567 890</a><br>
+                        Email: <a href="mailto:coventrycommunitywellbeing@gmail.com">coventrycommunitywellbeing@gmail.com</a></p>
+                    </address>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Opening Hours</h3>
+                    <dl class="opening-hours">
+                        <dt>Monday - Friday:</dt>
+                        <dd>9:00 AM - 6:00 PM</dd>
+                        <dt>Saturday:</dt>
+                        <dd>10:00 AM - 4:00 PM</dd>
+                        <dt>Sunday:</dt>
+                        <dd>Closed</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Community Wellbeing Hub. All rights reserved.</p>
+                <ul class="legal-links">
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                    <li><a href="#cookies">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <div id="accessibility-toolbar" class="accessibility-toolbar" role="complementary" aria-label="Accessibility tools">
+        <button id="accessibility-toggle" aria-label="Toggle accessibility toolbar" aria-expanded="false">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+            </svg>
+        </button>
+        <div id="accessibility-panel" class="accessibility-panel" hidden>
+            <button id="increase-font" aria-label="Increase font size">A+</button>
+            <button id="decrease-font" aria-label="Decrease font size">A-</button>
+            <button id="toggle-contrast" aria-label="Toggle high contrast mode">Contrast</button>
+        </div>
+    </div>
+
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script type="text/javascript">
+  try {
+    emailjs.init({ publicKey: 'H20mIQyjRkQjvB-Je' });
+    console.log('✅ EmailJS v4 initialized successfully on booking page');
+  } catch (error) {
+    console.error('❌ EmailJS init failed:', error);
+  }
+</script>
+
+    <!-- 3. Site Scripts -->
+    <script src="js/accessibility.js"></script>
+    <script src="js/booking.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

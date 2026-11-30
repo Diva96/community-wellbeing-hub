@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse upcoming community events, workshops, and activities at the Community Wellbeing Hub.">
+    <title>Events Calendar - Community Wellbeing Hub</title>
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Inline SVG Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'>
+        <defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' 
+        style='stop-color:%231E5AA8'/><stop offset='100%25' style='stop-color:%23154785'/>
+    </linearGradient></defs><circle cx='24' cy='24' r='24' fill='url(%23g)'/>
+    <path d='M24 38 L13 27 C10 24 10 19 13 16 C16 13 21 13 24 16 L25 17 L24 16 C27 13 32 13 35 16 C38 19 38 24 35 27 Z' fill='white'/>
+    </svg>">
+
+
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Source+Sans+Pro:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header" role="banner">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" class="logo-link">
+                    <img src="logo.png" alt="Community Wellbeing Hub" class="logo-image">
+                    <div class="logo-text">
+                        <h1>Community Wellbeing Hub</h1>
+                        <p class="tagline">Supporting our community's health and wellbeing</p>
+                    </div>
+                </a> 
+                </div>
+            
+            <!-- Hamburger button - MUST have these exact classes and attributes -->
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="hamburger"></span>
+            </button>
+
+            <!-- Navigation - MUST have class "main-nav" -->
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="booking.html">Book Now</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="news.html">News</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+    <main id="main-content">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <div class="container">
+                <ol>
+                    <li><a href="index.html">Home</a></li>
+                    <li aria-current="page">Events</li>
+                </ol>
+            </div>
+        </nav>
+
+        <section class="page-header">
+            <div class="container">
+                <h1>Events Calendar</h1>
+                <p class="lead">Discover upcoming community events, workshops, and activities. Join us and connect with your community.</p>
+            </div>
+        </section>
+
+        <!-- Calendar controls -->
+        <section class="calendar-controls" aria-label="Calendar view and filter controls">
+            <div class="container">
+                <div class="controls-wrapper">
+                    <!-- View switcher -->
+                    <div class="view-switcher" role="group" aria-label="Calendar view options">
+                        <button class="view-btn active" data-view="month" aria-pressed="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/>
+                            </svg>
+                            Month
+                        </button>
+                        <button class="view-btn" data-view="week" aria-pressed="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/>
+                            </svg>
+                            Week
+                        </button>
+                        <button class="view-btn" data-view="list" aria-pressed="false">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/>
+                            </svg>
+                            List
+                        </button>
+                    </div>
+
+                    <!-- Month navigation -->
+                    <div class="month-navigation">
+                        <button class="nav-arrow" aria-label="Previous month">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                            </svg>
+                        </button>
+                        <h2 id="current-month" class="current-month">April 2024</h2>
+                        <button class="nav-arrow" aria-label="Next month">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                            </svg>
+                        </button>
+                        <button class="today-btn">Today</button>
+                    </div>
+
+                    <!-- Category filters -->
+                    <div class="event-filters">
+                        <label for="event-category" class="sr-only">Filter by category</label>
+                        <select id="event-category" class="filter-select">
+                            <option value="all">All Categories</option>
+                            <option value="health">Health & Wellness</option>
+                            <option value="social">Social Events</option>
+                            <option value="family">Family Activities</option>
+                            <option value="educational">Educational Workshops</option>
+                            <option value="fitness">Fitness & Exercise</option>
+                            <option value="arts">Arts & Crafts</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Legend for color coding -->
+                <div class="event-legend" role="group" aria-label="Event category color legend">
+                    <span class="legend-item">
+                        <span class="legend-color" style="background-color: #1E88E5;" aria-hidden="true"></span>
+                        <span class="legend-pattern health-pattern" aria-label="Health events"></span>
+                        Health
+                    </span>
+                    <span class="legend-item">
+                        <span class="legend-color" style="background-color: #43A047;" aria-hidden="true"></span>
+                        <span class="legend-pattern social-pattern" aria-label="Social events"></span>
+                        Social
+                    </span>
+                    <span class="legend-item">
+                        <span class="legend-color" style="background-color: #FB8C00;" aria-hidden="true"></span>
+                        <span class="legend-pattern family-pattern" aria-label="Family events"></span>
+                        Family
+                    </span>
+                    <span class="legend-item">
+                        <span class="legend-color" style="background-color: #8E24AA;" aria-hidden="true"></span>
+                        <span class="legend-pattern educational-pattern" aria-label="Educational events"></span>
+                        Educational
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendar grid view -->
+        <section id="calendar-view" class="calendar-section" aria-labelledby="current-month">
+            <div class="container">
+                <div class="calendar-grid">
+                    <!-- Calendar header (days of week) -->
+                    <div class="calendar-header">
+                        <div class="calendar-day-header">Sun</div>
+                        <div class="calendar-day-header">Mon</div>
+                        <div class="calendar-day-header">Tue</div>
+                        <div class="calendar-day-header">Wed</div>
+                        <div class="calendar-day-header">Thu</div>
+                        <div class="calendar-day-header">Fri</div>
+                        <div class="calendar-day-header">Sat</div>
+                    </div>
+
+                    <!-- Calendar body (will be populated by JavaScript) -->
+                    <div id="calendar-body" class="calendar-body">
+                        <!-- Sample day cells - these would be generated dynamically -->
+                        <!-- Previous month days (greyed out) -->
+                        <div class="calendar-day other-month">
+                            <span class="day-number">31</span>
+                        </div>
+
+                        <!-- Current month days -->
+                        <div class="calendar-day">
+                            <span class="day-number">1</span>
+                            <div class="day-events">
+                                <button class="event-pill health" data-event-id="evt1">
+                                    <span class="event-time">10:00 AM</span>
+                                    <span class="event-title">Health Screening</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">2</span>
+                            <div class="day-events">
+                                <button class="event-pill social" data-event-id="evt2">
+                                    <span class="event-time">2:00 PM</span>
+                                    <span class="event-title">Coffee Morning</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">3</span>
+                            <div class="day-events">
+                                <button class="event-pill fitness" data-event-id="evt3">
+                                    <span class="event-time">9:00 AM</span>
+                                    <span class="event-title">Yoga Class</span>
+                                </button>
+                                <button class="event-pill educational" data-event-id="evt4">
+                                    <span class="event-time">6:00 PM</span>
+                                    <span class="event-title">Digital Skills</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">4</span>
+                        </div>
+
+                        <div class="calendar-day today">
+                            <span class="day-number">5</span>
+                            <span class="today-badge">Today</span>
+                            <div class="day-events">
+                                <button class="event-pill family" data-event-id="evt5">
+                                    <span class="event-time">10:30 AM</span>
+                                    <span class="event-title">Toddler Group</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">6</span>
+                            <div class="day-events">
+                                <button class="event-pill arts" data-event-id="evt6">
+                                    <span class="event-time">2:00 PM</span>
+                                    <span class="event-title">Painting Workshop</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Continue for remaining days of month -->
+                        <div class="calendar-day">
+                            <span class="day-number">7</span>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">8</span>
+                            <div class="day-events">
+                                <button class="event-pill health" data-event-id="evt7">
+                                    <span class="event-time">10:00 AM</span>
+                                    <span class="event-title">Blood Pressure Check</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">9</span>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">10</span>
+                            <div class="day-events">
+                                <button class="event-pill fitness" data-event-id="evt8">
+                                    <span class="event-time">6:00 PM</span>
+                                    <span class="event-title">Tai Chi</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">11</span>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">12</span>
+                            <div class="day-events">
+                                <button class="event-pill family" data-event-id="evt9">
+                                    <span class="event-time">10:00 AM</span>
+                                    <span class="event-title">Family Fun Day</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">13</span>
+                            <div class="day-events">
+                                <button class="event-pill arts" data-event-id="evt10">
+                                    <span class="event-time">1:00 PM</span>
+                                    <span class="event-title">Pottery Class</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Additional days -->
+                        <div class="calendar-day">
+                            <span class="day-number">14</span>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">15</span>
+                            <div class="day-events">
+                                <button class="event-pill social" data-event-id="evt11">
+                                    <span class="event-time">2:00 PM</span>
+                                    <span class="event-title">Book Club</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">16</span>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">17</span>
+                            <div class="day-events">
+                                <button class="event-pill educational" data-event-id="evt12">
+                                    <span class="event-time">6:30 PM</span>
+                                    <span class="event-title">Nutrition Workshop</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">18</span>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">19</span>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">20</span>
+                            <div class="day-events">
+                                <button class="event-pill health" data-event-id="evt13">
+                                    <span class="event-time">11:00 AM</span>
+                                    <span class="event-title">Mental Health Support</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">21</span>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">22</span>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">23</span>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">24</span>
+                            <div class="day-events">
+                                <button class="event-pill fitness" data-event-id="evt14">
+                                    <span class="event-time">9:00 AM</span>
+                                    <span class="event-title">Walking Group</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">25</span>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">26</span>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">27</span>
+                            <div class="day-events">
+                                <button class="event-pill arts" data-event-id="evt15">
+                                    <span class="event-time">2:00 PM</span>
+                                    <span class="event-title">Photography Workshop</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">28</span>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">29</span>
+                        </div>
+
+                        <div class="calendar-day">
+                            <span class="day-number">30</span>
+                        </div>
+
+                        <!-- Next month days -->
+                        <div class="calendar-day other-month">
+                            <span class="day-number">1</span>
+                        </div>
+
+                        <div class="calendar-day other-month">
+                            <span class="day-number">2</span>
+                        </div>
+
+                        <div class="calendar-day other-month">
+                            <span class="day-number">3</span>
+                        </div>
+
+                        <div class="calendar-day other-month">
+                            <span class="day-number">4</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- List view (hidden by default) -->
+        <section id="list-view" class="events-list-section" hidden>
+            <div class="container">
+                <div class="events-list">
+                    <!-- Event list items will be generated here -->
+                    <article class="event-list-item" data-category="health">
+                        <div class="event-date">
+                            <span class="date-day">5</span>
+                            <span class="date-month">APR</span>
+                        </div>
+                        <div class="event-info">
+                            <span class="event-category-badge health">Health & Wellness</span>
+                            <h3>Free Health Screening</h3>
+                            <p class="event-meta">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-small" aria-hidden="true">
+                                    <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                                </svg>
+                                <time datetime="2024-04-05T10:00">10:00 AM - 12:00 PM</time>
+                            </p>
+                            <p class="event-meta">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-small" aria-hidden="true">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                Wellness Centre, Room 2B
+                            </p>
+                            <p>Get your blood pressure checked, cholesterol screening, and general health advice from our qualified nurses.</p>
+                            <div class="event-actions">
+                                <a href="booking.html?event=health-screening" class="btn btn-primary btn-small">Book Now</a>
+                                <button class="btn btn-secondary btn-small">Add to Calendar</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="event-list-item" data-category="family">
+                        <div class="event-date">
+                            <span class="date-day">5</span>
+                            <span class="date-month">APR</span>
+                        </div>
+                        <div class="event-info">
+                            <span class="event-category-badge family">Family Activities</span>
+                            <h3>Toddler Music and Movement</h3>
+                            <p class="event-meta">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-small" aria-hidden="true">
+                                    <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                                </svg>
+                                <time datetime="2024-04-05T10:30">10:30 AM - 11:30 AM</time>
+                            </p>
+                            <p class="event-meta">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon-small" aria-hidden="true">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                Family Centre, Ground Floor
+                            </p>
+                            <p>Fun music and movement sessions for toddlers aged 1-3 years. Sing, dance, and play with your little ones.</p>
+                            <div class="event-actions">
+                                <a href="booking.html?event=toddler-group" class="btn btn-primary btn-small">Register</a>
+                                <button class="btn btn-secondary btn-small">Add to Calendar</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Additional event items would continue here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Event detail modal (hidden by default) -->
+        <div id="event-modal" class="modal" role="dialog" aria-labelledby="modal-title" aria-modal="true" hidden>
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-title">Event Details</h2>
+                    <button class="modal-close" aria-label="Close event details">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <!-- Event details will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <p>The Community Wellbeing Hub connects residents with essential health services, activities, and community support.</p>
+                    <a href="contact.html#accessibility" class="footer-link">Accessibility Statement</a>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="services.html">Services Directory</a></li>
+                        <li><a href="events.html">Events Calendar</a></li>
+                        <li><a href="booking.html">Book an Event</a></li>
+                        <li><a href="news.html">Community News</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact Information</h3>
+                    <address>
+                        <p>Community Wellbeing Hub<br>
+                        123 Main Street<br>
+                        Your Town, YT1 2AB</p>
+                        <p>Phone: <a href="tel:01234567890">01234 567 890</a><br>
+                        Email: <a href="mailto:info@wellbeinghub.org">info@wellbeinghub.org</a></p>
+                    </address>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Opening Hours</h3>
+                    <dl class="opening-hours">
+                        <dt>Monday - Friday:</dt>
+                        <dd>9:00 AM - 6:00 PM</dd>
+                        <dt>Saturday:</dt>
+                        <dd>10:00 AM - 4:00 PM</dd>
+                        <dt>Sunday:</dt>
+                        <dd>Closed</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Community Wellbeing Hub. All rights reserved.</p>
+                <ul class="legal-links">
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                    <li><a href="#cookies">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <div id="accessibility-toolbar" class="accessibility-toolbar" role="complementary" aria-label="Accessibility tools">
+        <button id="accessibility-toggle" aria-label="Toggle accessibility toolbar" aria-expanded="false">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+            </svg>
+        </button>
+        <div id="accessibility-panel" class="accessibility-panel" hidden>
+            <button id="increase-font" aria-label="Increase font size">A+</button>
+            <button id="decrease-font" aria-label="Decrease font size">A-</button>
+            <button id="toggle-contrast" aria-label="Toggle high contrast mode">Contrast</button>
+        </div>
+    </div>
+
+    <script src="js/accessibility.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

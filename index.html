@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Community Wellbeing Hub - Access health services, community activities, events, and local news for all residents.">
+    <title>Community Wellbeing Hub - Home</title>
+    <link rel="stylesheet" href="css/styles.css">
+    
+      <!-- Inline SVG Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'>
+        <defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' 
+        style='stop-color:%231E5AA8'/><stop offset='100%25' style='stop-color:%23154785'/>
+    </linearGradient></defs><circle cx='24' cy='24' r='24' fill='url(%23g)'/>
+    <path d='M24 38 L13 27 C10 24 10 19 13 16 C16 13 21 13 24 16 L25 17 L24 16 C27 13 32 13 35 16 C38 19 38 24 35 27 Z' fill='white'/>
+    </svg>">
+
+
+    <!-- Accessible skip link for screen readers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Source+Sans+Pro:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header" role="banner">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" class="logo-link">
+                    <img src="logo.png" alt="Community Wellbeing Hub" class="logo-image">
+                    <div class="logo-text">
+                        <h1>Community Wellbeing Hub</h1>
+                        <p class="tagline">Supporting our community's health and wellbeing</p>
+                    </div>
+                </a> 
+                </div>
+            
+            <!-- Hamburger button - MUST have these exact classes and attributes -->
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="hamburger"></span>
+            </button>
+
+            <!-- Navigation - MUST have class "main-nav" -->
+            <nav class="main-nav" role="navigation" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="booking.html">Book Now</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="news.html">News</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+    <!-- Main content area -->
+    <main id="main-content">
+        <!-- Hero section -->
+        <section class="hero" aria-labelledby="hero-heading">
+            <div class="container">
+                <div class="hero-content">
+                    <h2 id="hero-heading">Welcome to Your Community Wellbeing Hub</h2>
+                    <p class="hero-text">Access health services, join community activities, and stay connected with local events and news.</p>
+                    <div class="hero-actions">
+                        <a href="services.html" class="btn btn-primary">Explore Services</a>
+                        <a href="events.html" class="btn btn-secondary">View Events</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency contact banner -->
+        <section class="emergency-banner" role="region" aria-labelledby="emergency-heading">
+            <div class="container">
+                <div class="emergency-content">
+                    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                    </svg>
+                    <div>
+                        <h3 id="emergency-heading">Emergency Support</h3>
+                        <p>In an emergency, call <strong>999</strong> or NHS 111 for urgent health advice</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick access cards -->
+        <section class="quick-access" aria-labelledby="quick-access-heading">
+            <div class="container">
+                <h2 id="quick-access-heading">Quick Access</h2>
+                <div class="card-grid">
+                    <!-- Health Services Card -->
+                    <article class="card">
+                        <div class="card-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z"/>
+                            </svg>
+                        </div>
+                        <h3>Health Services</h3>
+                        <p>Access GP services, health screenings, mental health support, and wellness programs.</p>
+                        <a href="services.html#health" class="card-link">Learn more<span class="sr-only"> about health services</span></a>
+                    </article>
+
+                    <!-- Community Activities Card -->
+                    <article class="card">
+                        <div class="card-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                            </svg>
+                        </div>
+                        <h3>Community Activities</h3>
+                        <p>Join exercise classes, social groups, educational workshops, and recreational activities.</p>
+                        <a href="services.html#activities" class="card-link">Learn more<span class="sr-only"> about community activities</span></a>
+                    </article>
+
+                    <!-- Family Support Card -->
+                    <article class="card">
+                        <div class="card-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                        </div>
+                        <h3>Family Support</h3>
+                        <p>Parenting programs, childcare information, youth services, and family counseling.</p>
+                        <a href="services.html#family" class="card-link">Learn more<span class="sr-only"> about family support</span></a>
+                    </article>
+
+                    <!-- Events Calendar Card -->
+                    <article class="card">
+                        <div class="card-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                            </svg>
+                        </div>
+                        <h3>Events Calendar</h3>
+                        <p>Browse upcoming community events, workshops, and activities happening near you.</p>
+                        <a href="events.html" class="card-link">View calendar<span class="sr-only"> of events</span></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured news section -->
+        <section class="featured-news" aria-labelledby="featured-news-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="featured-news-heading">Latest Community News</h2>
+                    <a href="news.html" class="view-all-link">View all news</a>
+                </div>
+                
+                <div class="news-carousel">
+                    <article class="news-card featured">
+                        <div class="news-image" style="background-color: #e3f2fd;">
+                            <img src="img/Garden_Opens.png" alt="New Community Garden Opening">
+                        </div>
+                        <div class="news-content">
+                            <span class="news-category">Community</span>
+                            <time datetime="2024-03-15">March 15, 2024</time>
+                            <h3>New Community Garden Opens This Spring</h3>
+                            <p>Residents celebrate the opening of the Riverside Community Garden, offering growing spaces and educational programs for all ages.</p>
+                            <a href="news.html#story1" class="read-more">Read full story</a>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-image" style="background-color: #f3e5f5;">
+                            <img src="img/Screening_event.png" alt="Free Health Screenings">
+                        </div>
+                        <div class="news-content">
+                            <span class="news-category">Health</span>
+                            <time datetime="2024-03-12">March 12, 2024</time>
+                            <h3>Free Health Screenings Available</h3>
+                            <p>The Community Wellbeing Hub is offering free health screenings every Tuesday throughout April.</p>
+                            <a href="news.html#story2" class="read-more">Read full story</a>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <div class="news-image" style="background-color: #e8f5e9;">
+                            <img src="img/Festival_Planning.png" alt="Summer Festival Planning Begins">
+                        </div>
+                        <div class="news-content">
+                            <span class="news-category">Events</span>
+                            <time datetime="2024-03-10">March 10, 2024</time>
+                            <h3>Summer Festival Planning Begins</h3>
+                            <p>Join the planning committee for our annual Summer Community Festival. First meeting April 5th.</p>
+                            <a href="news.html#story3" class="read-more">Read full story</a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Carousel controls -->
+                <div class="carousel-controls" role="group" aria-label="News carousel controls">
+                    <button class="carousel-btn" aria-label="Previous news item">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                        </svg>
+                    </button>
+                    <button class="carousel-pause" aria-label="Pause automatic rotation">Pause</button>
+                    <button class="carousel-btn" aria-label="Next news item">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter signup -->
+        <section class="newsletter" aria-labelledby="newsletter-heading">
+            <div class="container">
+                <div class="newsletter-content">
+                    <div class="newsletter-text">
+                        <h2 id="newsletter-heading">Stay Connected</h2>
+                        <p>Subscribe to our newsletter for updates on events, services, and community news.</p>
+                    </div>
+                    <form class="newsletter-form" aria-label="Newsletter signup form">
+                        <label for="newsletter-email" class="sr-only">Email address</label>
+                        <input 
+                            type="email" 
+                            id="newsletter-email" 
+                            name="email" 
+                            placeholder="Enter your email address"
+                            required
+                            aria-required="true"
+                        >
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- About column -->
+                <div class="footer-column">
+                    <h3>About Us</h3>
+                    <p>The Community Wellbeing Hub connects residents with essential health services, activities, and community support.</p>
+                    <a href="contact.html#accessibility" class="footer-link">Accessibility Statement</a>
+                </div>
+
+                <!-- Quick links column -->
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="services.html">Services Directory</a></li>
+                        <li><a href="events.html">Events Calendar</a></li>
+                        <li><a href="booking.html">Book an Event</a></li>
+                        <li><a href="news.html">Community News</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact column -->
+                <div class="footer-column">
+                    <h3>Contact Information</h3>
+                    <address>
+                        <p>Community Wellbeing Hub<br>
+                        123 Main Street<br>
+                        Your Town, YT1 2AB</p>
+                        <p>Phone: <a href="tel:01234567890">01234 567 890</a><br>
+                        Email: <a href="mailto:info@wellbeinghub.org">info@wellbeinghub.org</a></p>
+                    </address>
+                </div>
+
+                <!-- Opening hours column -->
+                <div class="footer-column">
+                    <h3>Opening Hours</h3>
+                    <dl class="opening-hours">
+                        <dt>Monday - Friday:</dt>
+                        <dd>9:00 AM - 6:00 PM</dd>
+                        <dt>Saturday:</dt>
+                        <dd>10:00 AM - 4:00 PM</dd>
+                        <dt>Sunday:</dt>
+                        <dd>Closed</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <!-- Copyright and legal -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 Community Wellbeing Hub. All rights reserved.</p>
+                <ul class="legal-links">
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                    <li><a href="#cookies">Cookie Policy</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Accessibility toolbar (hidden by default) -->
+    <div id="accessibility-toolbar" class="accessibility-toolbar" role="complementary" aria-label="Accessibility tools">
+        <button id="accessibility-toggle" aria-label="Toggle accessibility toolbar" aria-expanded="false">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+            </svg>
+        </button>
+        <div id="accessibility-panel" class="accessibility-panel" hidden>
+            <button id="increase-font" aria-label="Increase font size">A+</button>
+            <button id="decrease-font" aria-label="Decrease font size">A-</button>
+            <button id="toggle-contrast" aria-label="Toggle high contrast mode">Contrast</button>
+        </div>
+    </div>
+
+    <!-- JavaScript files -->
+    <script src="js/accessibility.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
